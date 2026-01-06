@@ -1,0 +1,69 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+    <Popover 
+        id="userPopover"
+        placement="Bottom" 
+        showHeader="false"
+        class="nl2sqlUserPopover">
+        <VBox class="sapUiSmallMargin" alignItems="Center">
+            <!-- User Avatar -->
+            <Avatar
+                displaySize="L"
+                initials="U"
+                backgroundColor="Accent6"
+                displayShape="Circle"
+                class="nl2sqlUserAvatar"/>
+            
+            <!-- User Name -->
+            <Title 
+                text="{/userDetails/displayName}"  
+                level="H5"
+                class="sapUiTinyMarginTop"/>
+            
+            <Text 
+                text="{/userDetails/email}"
+                class="nl2sqlUserEmail"/>
+            
+            <!-- Divider -->
+            <core:HTML content="<hr style='width: 100%; margin: 1rem 0; border: none; border-top: 1px solid #e0e0e0;'/>"/>
+            
+            <!-- Actions -->
+            <VBox width="100%">
+                <!-- Profile -->
+                <Button 
+                    icon="sap-icon://person-placeholder" 
+                    text="My Profile" 
+                    type="Transparent"
+                    width="100%"
+                    press="onProfilePress"/>
+                
+                <!-- Preferences -->
+                <Button 
+                    icon="sap-icon://user-settings" 
+                    text="Preferences" 
+                    type="Transparent"
+                    width="100%"
+                    press="onPreferencesPress"/>
+                
+                <!-- Theme Toggle -->
+                <ToggleButton 
+                    text="{= ${/isDarkTheme} ? 'Light Theme' : 'Dark Theme'}" 
+                    icon="sap-icon://palette" 
+                    type="Transparent" 
+                    width="100%"
+                    pressed="{/isDarkTheme}"
+                    press="onThemeToggle"/>
+                
+                <!-- Divider -->
+                <core:HTML content="<hr style='width: 100%; margin: 0.5rem 0; border: none; border-top: 1px solid #e0e0e0;'/>"/>
+                
+                <!-- Logout -->
+                <Button 
+                    text="Logout" 
+                    type="Emphasized" 
+                    icon="sap-icon://log" 
+                    width="100%"
+                    press="onLogoutPress"/>
+            </VBox>
+        </VBox>
+    </Popover>
+</core:FragmentDefinition>

@@ -1,0 +1,129 @@
+{
+  "_version": "1.76.0",
+  "sap.app": {
+    "id": "intellectai",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "dataSources": {
+      "local": {
+        "uri": "model/Constant.json",
+        "type": "JSON"
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.143.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.tnt": {},
+        "sap.f": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "intellectai.i18n.i18n",
+          "supportedLocales": ["en", ""],
+          "fallbackLocale": "en"
+        }
+      },
+      "": {
+        "type": "sap.ui.model.json.JSONModel",
+        "dataSource": "local"
+      }
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.f.routing.Router",
+        "viewType": "XML",
+        "viewPath": "intellectai.view",
+        "controlId": "flexibleColumnLayout",
+        "controlAggregation": "pages",
+        "transition": "slide",
+        "async": true
+      },
+      "routes": [
+        {
+          "pattern": "",
+          "name": "RouteMain",
+          "target": "TargetMain"
+        },
+        {
+          "pattern": "home",
+          "name": "home",
+          "target": [
+            "TargetMain",
+            "chats",
+            "noChat"
+          ]
+        },
+        {
+          "pattern": "chat/{chat}",
+          "name": "chat",
+          "target": [
+            "TargetMain",
+            "chats",
+            "chat"
+          ]
+        }
+      ],
+      "targets": {
+        "TargetMain": {
+          "viewType": "XML",
+          "viewId": "Main",
+          "viewName": "Main",
+          "controlId": "app",
+          "controlAggregation": "pages"
+        },
+        "chats": {
+          "viewId": "chats",
+          "viewName": "Chats",
+          "controlId": "flexibleColumnLayout",
+          "controlAggregation": "beginColumnPages",
+          "parent": "TargetMain"
+        },
+        "chat": {
+          "viewId": "chat",
+          "viewName": "Chat",
+          "controlId": "flexibleColumnLayout",
+          "controlAggregation": "midColumnPages",
+          "parent": "TargetMain"
+        },
+        "noChat": {
+          "viewId": "nochat",
+          "viewName": "NoChat",
+          "controlId": "flexibleColumnLayout",
+          "controlAggregation": "midColumnPages",
+          "parent": "TargetMain"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "intellectai.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

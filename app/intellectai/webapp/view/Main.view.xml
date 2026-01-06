@@ -1,0 +1,25 @@
+<mvc:View 
+    controllerName="intellectai.controller.Main"
+    displayBlock="true"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns:m="sap.m"
+    xmlns:f="sap.f"
+    xmlns="sap.tnt">
+
+    <ToolPage id="toolPage" sideExpanded="{/sideNavigationExpanded}">
+        <header>
+            <core:Fragment fragmentName="intellectai.fragment.AppHeader" type="XML" />
+        </header>
+        <sideContent>
+            <core:Fragment fragmentName="intellectai.fragment.AppSideNavigation" type="XML" /> 
+        </sideContent>
+        <mainContents>
+            <f:FlexibleColumnLayout 
+                id="flexibleColumnLayout" 
+                layout="TwoColumnsMidExpanded"
+                backgroundDesign="Solid"/>
+        </mainContents>
+    </ToolPage>
+    
+</mvc:View>

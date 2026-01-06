@@ -1,0 +1,18 @@
+
+{
+  "welcomeFile": "/index.html",
+  "authenticationMethod": "none",
+  "routes": [
+     {
+      "source": "^/api/(.*)$",
+      "target": "$1",
+      "authenticationType": "none",
+      "destination": "srv-api"
+    },
+    {
+      "source": "^(.*)$",
+      "target": "$1",
+      "destination": "uiapp"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+<mvc:View 
+    controllerName="intellectai.controller.Chats" 
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc">
+
+    <Page showHeader="false" showNavButton="false">
+        <content>
+            <List 
+                id="chatList" 
+                noDataText="No chats available. Create one by clicking on the add button." 
+                growing="true" 
+                growingScrollToLoad="true" 
+                growingThreshold="20" 
+                items="{/Chats}" 
+                itemPress="onChatPress">
+                <headerToolbar>
+                    <Toolbar>
+                        <Title text="Conversations"/>
+                        <ToolbarSpacer/>
+                        <Button 
+                            type="Emphasized" 
+                            icon="sap-icon://add" 
+                            press="onAddChat" />
+                    </Toolbar>
+                </headerToolbar>
+                <StandardListItem 
+                    type="Navigation" 
+                    title="{topic}" 
+                    description="{model}"/>
+            </List>
+        </content>
+    </Page>
+
+</mvc:View>

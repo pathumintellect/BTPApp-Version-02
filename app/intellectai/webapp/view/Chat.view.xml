@@ -1,0 +1,151 @@
+<mvc:View 
+    controllerName="intellectai.controller.Chat" 
+    displayBlock="true"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:core="sap.ui.core"
+    xmlns:layout="sap.ui.layout" 
+    height="100%">
+
+    <f:DynamicPage 
+        id="chatPage" 
+        showFooter="true">
+        
+        <!-- DynamicPage Title -->
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <Title text="{topic}"/>
+                </f:heading>
+                <f:actions>
+                    <Label text="Streaming:"/>
+                    <Switch 
+                        state="{streamingEnabled}" 
+                        change="onStreamingEnabledChange"/>
+                    <ToolbarSeparator/>
+                    <Button 
+                        icon="sap-icon://delete" 
+                        press="onDeleteChat" 
+                        type="Transparent"
+                        tooltip="Delete Chat"/>
+                </f:actions>
+                <f:navigationActions>
+                    <Button 
+                        icon="sap-icon://decline" 
+                        press="onCloseDetailPress" 
+                        type="Transparent"
+                        tooltip="Close" />
+                </f:navigationActions>
+            </f:DynamicPageTitle>
+        </f:title>
+        
+        <!-- DynamicPage Header -->
+        <f:header>
+            <f:DynamicPageHeader pinnable="false">
+                <layout:HorizontalLayout>
+                    <layout:VerticalLayout class="sapUiMediumMarginEnd">
+                        <ObjectAttribute title="Model" text="{model}"/>
+                    </layout:VerticalLayout>
+                    <layout:VerticalLayout class="sapUiMediumMarginEnd">
+                        <ObjectAttribute title="Status" text="Ready"/>
+                    </layout:VerticalLayout>
+                    <layout:VerticalLayout>
+                        <ObjectAttribute title="Messages" text="{path: 'messages', formatter: '.formatMessageCount'}"/>
+                    </layout:VerticalLayout>
+                </layout:HorizontalLayout>
+            </f:DynamicPageHeader>
+        </f:header>
+        
+        <!-- DynamicPage Content -->
+        <f:content>
+            <ScrollContainer 
+                height="100%" 
+                width="100%" 
+                vertical="true" 
+                horizontal="false">
+                <VBox class="sapUiSmallMargin">
+                    <!-- Welcome message when no messages -->
+                    <VBox 
+                        id="welcomeBox"
+                        alignItems="Center"
+                        justifyContent="Center"
+                        class="sapUiLargeMarginTop sapUiLargeMarginBottom">
+                        <core:Icon 
+                            src="sap-icon://hello-world" 
+                            size="4rem" 
+                            color="#0070d2"/>
+                        <Title 
+                            text="{path: '/userDetails/displayName', formatter: '.formatWelcomeTitle'}" 
+                            level="H2" 
+                            class="sapUiSmallMarginTop"/>
+                        <Text 
+                            text="{path: '/', formatter: '.formatGreeting'}"
+                            class="sapUiTinyMarginTop"/>
+                        <Title 
+                            text="How can I assist you today?" 
+                            level="H4" 
+                            class="sapUiSmallMarginTop"/>
+                        <Text 
+                            text="Ask any question about your data and I'll generate SQL queries for you."
+                            class="sapUiTinyMarginTop"/>
+                    </VBox>
+                    
+                    <!-- Messages List -->
+                    <List 
+                        id="messageList" 
+                        showNoData="false" 
+                        showSeparators="None" 
+                        items="{messages}">
+                        <CustomListItem>
+                            <HBox 
+                                alignItems="Start" 
+                                class="sapUiSmallMarginBottom sapUiSmallMarginTop">
+                                <Avatar
+                                    displaySize="S"
+                                    src="{path: 'sender', formatter: '.formatSenderIcon'}"
+                                    displayShape="Circle"
+                                    backgroundColor="{path: 'sender', formatter: '.formatSenderColor'}"
+                                    class="sapUiTinyMarginEnd"/>
+                                <VBox width="100%">
+                                    <Label 
+                                        text="{path: 'sender', formatter: '.formatSenderName'}" 
+                                        design="Bold"/>
+                                    <Text 
+                                        text="{text}" 
+                                        class="sapUiTinyMarginTop"
+                                        renderWhitespace="true"/>
+                                    <Text 
+                                        text="{createdAt}" 
+                                        class="sapUiTinyMarginTop"/>
+                                </VBox>
+                            </HBox>
+                        </CustomListItem>
+                    </List>
+                    
+                    <core:HTML id="listEndMarker" content="&lt;div&gt;&lt;/div&gt;"/>
+                </VBox>
+            </ScrollContainer>
+        </f:content>
+        
+        <!-- DynamicPage Footer -->
+        <f:footer>
+            <OverflowToolbar>
+                <TextArea
+                    id="newMessageInput"
+                    placeholder="Type your question here... (Ctrl/Cmd + Enter to send)"
+                    rows="2"
+                    width="85%"
+                    growing="true"
+                    growingMaxLines="5"/>
+                <Button
+                    icon="sap-icon://paper-plane"
+                    text="Send"
+                    type="Emphasized"
+                    press="onSendMessage"
+                    tooltip="Send Message"/>
+            </OverflowToolbar>
+        </f:footer>
+    </f:DynamicPage>
+
+</mvc:View>

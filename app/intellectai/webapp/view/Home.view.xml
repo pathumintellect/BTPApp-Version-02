@@ -1,0 +1,161 @@
+<mvc:View controllerName="intellectai.controller.Home"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:layout="sap.ui.layout">
+    
+    <Page id="page" 
+        title="Query Interface"
+        showNavButton="false"
+        class="nl2sqlHomePage">
+        <content>
+            <layout:VerticalLayout width="100%" class="nl2sqlQueryContainer">
+                
+                <!-- Welcome Section -->
+                <VBox class="nl2sqlWelcomeSection sapUiMediumMargin">
+                    <Title 
+                        text="Welcome to NL2SQL Assistant" 
+                        level="H1" 
+                        class="nl2sqlWelcomeTitle"/>
+                    <Text 
+                        text="Ask questions about your data in natural language, and I'll generate SQL queries for you."
+                        class="nl2sqlWelcomeText sapUiTinyMarginTop"/>
+                </VBox>
+
+                <!-- Quick Examples -->
+                <Panel 
+                    headerText="Example Questions" 
+                    expandable="true"
+                    expanded="true"
+                    class="nl2sqlExamplesPanel sapUiResponsiveMargin">
+                    <content>
+                        <VBox class="sapUiSmallMargin">
+                            <HBox class="nl2sqlExampleItem" press="onExampleClick">
+                                <core:Icon src="sap-icon://question-mark" color="#0070d2" class="nl2sqlExampleIcon"/>
+                                <VBox>
+                                    <Text text="Show me total sales by region for last quarter" class="nl2sqlExampleText"/>
+                                    <Text text="Generates aggregated sales data with grouping" class="nl2sqlExampleSubtext"/>
+                                </VBox>
+                            </HBox>
+                            
+                            <HBox class="nl2sqlExampleItem sapUiTinyMarginTop" press="onExampleClick">
+                                <core:Icon src="sap-icon://question-mark" color="#0070d2" class="nl2sqlExampleIcon"/>
+                                <VBox>
+                                    <Text text="List top 10 customers by revenue" class="nl2sqlExampleText"/>
+                                    <Text text="Returns ranked customer list with revenue" class="nl2sqlExampleSubtext"/>
+                                </VBox>
+                            </HBox>
+                            
+                            <HBox class="nl2sqlExampleItem sapUiTinyMarginTop" press="onExampleClick">
+                                <core:Icon src="sap-icon://question-mark" color="#0070d2" class="nl2sqlExampleIcon"/>
+                                <VBox>
+                                    <Text text="What was the average order value in 2024?" class="nl2sqlExampleText"/>
+                                    <Text text="Calculates average from filtered date range" class="nl2sqlExampleSubtext"/>
+                                </VBox>
+                            </HBox>
+                        </VBox>
+                    </content>
+                </Panel>
+
+                <!-- Query Input Section -->
+                <Panel 
+                    headerText="Ask Your Question" 
+                    class="nl2sqlQueryPanel sapUiResponsiveMargin">
+                    <content>
+                        <VBox class="sapUiSmallMargin">
+                            <TextArea
+                                id="queryInput"
+                                placeholder="Type your question here... (e.g., 'Show me all orders from last month')"
+                                rows="4"
+                                width="100%"
+                                class="nl2sqlQueryInput"
+                                value="{/currentQuery}"/>
+                            
+                            <HBox justifyContent="SpaceBetween" class="sapUiTinyMarginTop">
+                                <Button
+                                    text="Clear"
+                                    icon="sap-icon://clear-all"
+                                    press="onClearQuery"/>
+                                <Button
+                                    text="Generate SQL"
+                                    icon="sap-icon://play"
+                                    type="Emphasized"
+                                    press="onGenerateSQL"/>
+                            </HBox>
+                        </VBox>
+                    </content>
+                </Panel>
+
+                <!-- Response Section (Initially Hidden) -->
+                <Panel 
+                    id="responsePanel"
+                    headerText="AI Response"
+                    visible="{/hasResponse}"
+                    class="nl2sqlResponsePanel sapUiResponsiveMargin">
+                    <content>
+                        <VBox class="sapUiSmallMargin">
+                            <!-- Generated SQL -->
+                            <VBox class="nl2sqlSQLContainer">
+                                <Label text="Generated SQL Query:" class="nl2sqlLabel"/>
+                                <TextArea
+                                    value="{/generatedSQL}"
+                                    editable="false"
+                                    rows="6"
+                                    width="100%"
+                                    class="nl2sqlSQLText"/>
+                                <HBox class="sapUiTinyMarginTop">
+                                    <Button
+                                        text="Copy SQL"
+                                        icon="sap-icon://copy"
+                                        type="Transparent"
+                                        press="onCopySQL"/>
+                                    <Button
+                                        text="Execute Query"
+                                        icon="sap-icon://play"
+                                        type="Emphasized"
+                                        class="sapUiTinyMarginBegin"
+                                        press="onExecuteQuery"/>
+                                    <Button
+                                        text="Save Query"
+                                        icon="sap-icon://save"
+                                        type="Default"
+                                        class="sapUiTinyMarginBegin"
+                                        press="onSaveQuery"/>
+                                </HBox>
+                            </VBox>
+
+                            <!-- Explanation -->
+                            <VBox class="nl2sqlExplanationContainer sapUiSmallMarginTop">
+                                <Label text="Explanation:" class="nl2sqlLabel"/>
+                                <Text 
+                                    text="{/queryExplanation}"
+                                    class="nl2sqlExplanationText"/>
+                            </VBox>
+                        </VBox>
+                    </content>
+                </Panel>
+
+                <!-- Recent Queries -->
+                <Panel 
+                    headerText="Recent Queries" 
+                    expandable="true"
+                    expanded="false"
+                    class="nl2sqlRecentPanel sapUiResponsiveMargin">
+                    <content>
+                        <List
+                            items="{/recentQueries}"
+                            mode="SingleSelectMaster"
+                            selectionChange="onRecentQuerySelect">
+                            <StandardListItem
+                                title="{question}"
+                                description="{timestamp}"
+                                icon="sap-icon://history"
+                                type="Active"/>
+                        </List>
+                    </content>
+                </Panel>
+
+            </layout:VerticalLayout>
+        </content>
+    </Page>
+</mvc:View>

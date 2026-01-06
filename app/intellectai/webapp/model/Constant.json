@@ -1,0 +1,10 @@
+{
+  "sideNavigationExpanded": true,
+  "userDetails": {
+    "displayName": "John Doe",
+    "email": "john.doe@company.com"
+  },
+  "isDarkTheme": false,
+  "backendStatus": "Ready",
+  "Chats": []
+}

@@ -1,0 +1,25 @@
+<core:FragmentDefinition
+    xmlns="sap.tnt"
+    xmlns:m="sap.m"
+    xmlns:core="sap.ui.core">
+    
+    <ToolHeader id="shellHeader">
+        <!-- Left Section: App Name -->
+        <m:Title text="Intellect AI Assistant" level="H4"/>
+        
+        <m:ToolbarSpacer />
+        
+        <!-- Right Section: Backend Status and User -->
+        <m:Label text="Backend: Ready" class="sapUiTinyMarginEnd"/>
+        
+        <m:ToolbarSeparator/>
+        
+        <!-- User Profile -->
+        <m:Button
+            icon="sap-icon://employee"
+            text="{/userDetails/displayName}"
+            type="Transparent"
+            press="onUserMenuPress"/>
+    </ToolHeader>
+    
+</core:FragmentDefinition>

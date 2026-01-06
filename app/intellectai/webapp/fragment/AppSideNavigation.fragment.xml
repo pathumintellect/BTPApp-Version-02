@@ -1,0 +1,42 @@
+<core:FragmentDefinition
+    xmlns="sap.tnt"
+    xmlns:m="sap.m"
+    xmlns:core="sap.ui.core">
+    
+    <SideNavigation id="sideNavigation" 
+        expanded="{/sideNavigationExpanded}"
+        itemSelect="onNavigationItemSelect">
+        
+        <item>
+            <NavigationList id="navigationList">
+                <!-- Home/Query Interface -->
+                <NavigationListItem
+                    text="Query Interface"
+                    icon="sap-icon://home"
+                    key="home"
+                    enabled="true" />
+                
+               
+            </NavigationList>
+        </item>
+        
+        <fixedItem>
+            <NavigationList id="fixedNavigationList">
+                <!-- Settings -->
+                <NavigationListItem
+                    text="Settings"
+                    icon="sap-icon://action-settings"
+                    key="settings"
+                    enabled="true" />
+                
+                <!-- Help & Documentation -->
+                <NavigationListItem
+                    text="Help"
+                    icon="sap-icon://sys-help"
+                    key="help"
+                    enabled="true" />
+            </NavigationList>
+        </fixedItem>
+    </SideNavigation>
+    
+</core:FragmentDefinition>

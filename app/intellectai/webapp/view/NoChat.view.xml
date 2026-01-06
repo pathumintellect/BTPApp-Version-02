@@ -1,0 +1,13 @@
+<mvc:View 
+    controllerName="intellectai.controller.NoChat" 
+    displayBlock="true"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <MessagePage 
+        showHeader="false" 
+        text="Welcome to NL2SQL Assistant" 
+        description="Create or select a chat to start asking questions about your data." 
+        icon="sap-icon://database"/>
+
+</mvc:View>
